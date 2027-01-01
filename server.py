@@ -298,7 +298,7 @@ class Handler(SimpleHTTPRequestHandler):
                 row = db.execute("SELECT tracking_id,direction,origin,destination,destination_pincode,service,status,created_at,updated_at,delivery_attempts FROM shipments WHERE tracking_id=?", (tracking,)).fetchone()
                 if not row:
                     return self.send_json({"error": "No shipment was found for that tracking ID."}, 404)
-                events = db.execute("SELECT status,event_type,details,occurred_at FROM shipment_events WHERE tracking_id=? AND event_type!='Employee assignment' ORDER BY occurred_at,id", (tracking,)).fetchall()
+                events = db.execute("SELECT status,event_type,occurred_at FROM shipment_events WHERE tracking_id=? AND event_type!='Employee assignment' ORDER BY occurred_at,id", (tracking,)).fetchall()
             return self.send_json({"shipment": dict(row), "events": [dict(event) for event in events]})
         if parsed.path.startswith("/api/") and not self.require_auth():
             return

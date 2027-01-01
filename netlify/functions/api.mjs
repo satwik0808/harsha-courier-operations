@@ -108,7 +108,7 @@ async function handleGet(request, path, url) {
     const tracking = decodeURIComponent(path.slice("/api/public/track/".length)).trim();
     const row = (await pool.query("SELECT tracking_id,direction,origin,destination,destination_pincode,service,status,created_at,updated_at,delivery_attempts FROM shipments WHERE tracking_id=$1", [tracking])).rows[0];
     if (!row) return fail("No shipment was found for that tracking ID.", 404);
-    const events = (await pool.query("SELECT status,event_type,details,occurred_at FROM shipment_events WHERE tracking_id=$1 AND event_type <> 'Employee assignment' ORDER BY occurred_at,id", [tracking])).rows;
+    const events = (await pool.query("SELECT status,event_type,occurred_at FROM shipment_events WHERE tracking_id=$1 AND event_type <> 'Employee assignment' ORDER BY occurred_at,id", [tracking])).rows;
     return reply({ shipment: row, events });
   }
   const auth = await requireSession(request);

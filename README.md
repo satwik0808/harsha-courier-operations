@@ -128,7 +128,7 @@ Local SQLite schema setup and upgrades are in `server.py`. Deployed PostgreSQL s
 ## Security and project limits
 
 - Passwords are hashed before storage. Session cookies are HTTP-only; APIs check owner/employee role and employee shipment assignment.
-- The public tracking response does not disclose sender/recipient contact details. Employee and owner dashboards require sign-in.
+- Public tracking shows a restricted shipment view. It omits sender/recipient contacts, full addresses, employee assignments, and internal delivery notes. Dashboard APIs require sign-in.
 - This is a classroom prototype, not the official DTDC franchise platform. It has no DTDC live tracking integration, GPS/geocoding, payment processing, automatic SMS/email, or integration with DTDC production accounts.
 - Employee and shipment notifications are in-app dashboard records, not push notifications.
 - The current sample shipments use public landmark addresses so the address fields have visible demo data. These are not actual customer home addresses and must be replaced before real parcel handling.
