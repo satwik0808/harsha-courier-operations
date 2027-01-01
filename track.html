@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#7259e8" />
+  <title>Track a shipment · Harsha Enterprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tracking.css?v=2" />
+  <script src="./track.js?v=2" defer></script>
+</head>
+<body>
+  <header class="tracking-header"><a class="tracking-brand" href="/index.html#overview"><span class="brand-mark">◇</span><span><strong>harsha<span>.</span></strong><small>COURIER & CARGO</small></span></a><a class="owner-link" href="/index.html#overview">Branch dashboard <span>↗</span></a></header>
+  <main class="tracking-main">
+    <section class="track-hero"><span class="eyebrow">SHIPMENT VISIBILITY</span><h1>Follow your parcel.</h1><p>Enter your tracking reference to see the latest delivery status and shipment history.</p>
+      <form id="trackForm" class="track-form"><label class="sr-only" for="trackingId">Tracking reference</label><input id="trackingId" name="trackingId" maxlength="40" autocomplete="off" placeholder="Example: HECX-2026-00001" required /><button class="primary-button" type="submit">Track shipment</button></form>
+      <button class="scan-button" id="scanButton" type="button">▦ Scan a QR label</button><p id="scanHelp" class="scan-help" hidden></p><video id="scanVideo" playsinline muted hidden></video><p id="trackError" class="form-error" role="alert"></p>
+    </section>
+    <section id="trackingResult" class="tracking-result" hidden aria-live="polite"></section>
+    <section id="complaintPanel" class="complaint-panel" hidden><div class="section-heading"><div><span class="eyebrow">NEED HELP?</span><h2>Send a delivery request</h2><p>Use this form to report a delivery issue or ask for an update.</p></div></div>
+      <form id="complaintForm"><div class="complaint-grid"><label>Your name<input name="customerName" maxlength="100" required /></label><label>Phone or email<input name="contact" maxlength="150" placeholder="10-digit phone or email" required /></label><label>Request type<select name="category"><option>Delivery update</option><option>Change delivery details</option><option>Delivery issue</option><option>Other</option></select></label><label class="full-span">Message<textarea name="message" rows="4" maxlength="1200" required placeholder="Describe how we can help."></textarea></label></div><p id="complaintError" class="form-error" role="alert"></p><button class="primary-button" type="submit">Send request</button></form>
+    </section>
+    <footer>Harsha Enterprise · DTDC franchise branch workspace <span>For classroom demonstration</span></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.netlify/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+outputs/netlify-import*.json
+outputs/HarshaCourier-full-project.zip
+data/*.bak
+work/

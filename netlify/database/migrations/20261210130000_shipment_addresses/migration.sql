@@ -1,0 +1,3 @@
+ALTER TABLE shipments
+  ADD COLUMN IF NOT EXISTS origin_address TEXT NOT NULL DEFAULT '',
+  ADD COLUMN IF NOT EXISTS destination_address TEXT NOT NULL DEFAULT '';

@@ -1,0 +1,12 @@
+{
+  "name": "harsha-courier-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "qrcode": "^1.5.4"
+  }
+}
