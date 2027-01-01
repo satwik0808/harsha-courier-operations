@@ -8,5 +8,8 @@
   "dependencies": {
     "@netlify/database": "^2.0.4",
     "qrcode": "^1.5.4"
+  },
+  "overrides": {
+    "ws": "^8.23.4"
   }
 }
